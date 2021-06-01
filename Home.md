@@ -78,3 +78,17 @@ OrderInfoService ist es egal, wann, wie und von wem die Daten bereitgestellt wer
 
 - Saga-Pattern (nachteil ist Fehlerbahndlungen sollen gemacht werden)
 
+wenn wir MicroServices bauen, was ist da wichtig und wo sollte man drauf achten?
+
+- man sollte darauf achten, dass die Services voneinander unabhängig sind. d.h. dass wir sie unabhängig
+ voneinander entwickeln können und das sie unabhängig von einander deployen und betreiben können. d.h. wir dürfen keine Fehler-Kaskaden im Gesamten System bilde. Für die Persistence Schicht ergeben sich  3 Grund-Regeln aus diese Unabhängigkeit:
+- Jede Service hat nur eine Datenbank und kennt nur eigene Datenbank. (d.h. wenn ein Service auf andere Datenbank zurückgreift, haben wir enge Kopplung zwischen die Services. ein Service kann nicht mehr verändert werden, ohne der andere anzupassen. beide Services müssen down gehen, wenn ein Problem gibt usw.
+- Verteilte Transaktionen möglich vermeiden. Das Problem bei verteilte Transaktionen, sie operieren auf Basis von Logs und sie erzeugen dadurch Skalierung und Performance Probleme. Man könnte alternative eine lokale Transaktion nutzen zwischen ein Service und die Datenbank eines Services.
+
+wir wir diesen Drei Regeln folgen, sorgen wir dafür, dass die Services unabhängig von einander sind.
+
+Es bekommen aber jetzt eine neues Problem, Es gibt Daten, die zwischen die Services ausgetauscht werden.
+
+- 
+
+
